@@ -1,0 +1,6 @@
+# Dueños de la librería
+*                   @cvch29/team-commons
+
+# Pipeline y dependencias: revisión obligatoria de DevSecOps
+/.github/           @cvch29/devsecops
+/renovate.json      @cvch29/devsecops

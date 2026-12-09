@@ -1,0 +1,32 @@
+name: release
+
+# lib-commons-java · library (GitHub Packages) · Trunk-Based Development · stack maven
+# ESTABILIZACIÓN (TBD): release/X.Y.Z -> vX.Y.Z-rc.N (environment qa) + tag rc -> aprobación prod
+#   -> vX.Y.Z del mismo commit + tag final + GitHub Release.
+# Corte de la rama y fixes: platform-selfservice (github-repo-release-cut y github-repo-cherry-pick; el fix va primero a main).
+# La rama no se fusiona de vuelta.
+on:
+  push:
+    branches: ["release/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.repository }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Release
+    permissions:
+      contents: write
+      packages: write
+      actions: read
+      pull-requests: read
+    uses: cvch29/platform-workflows/.github/workflows/workflow-library-release.yml@main
+    with:
+      stack: maven
+      promote-to-prod: true
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)
