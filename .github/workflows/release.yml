@@ -25,6 +25,7 @@ jobs:
       packages: write
       actions: read
       pull-requests: read
+      id-token: write # lo declara el sign-off común (platform-release-promote); en library no se usa OIDC
     uses: cvch29/platform-workflows/.github/workflows/workflow-library-release.yml@main
     with:
       stack: maven
