@@ -8,11 +8,12 @@ Librería Java (Maven) de referencia para publicar paquetes en **GitHub Packages
 | Workflow | Disparador | Qué hace | Orquestador |
 |---|---|---|---|
 | `pr.yml` | PR a `main` o `release/**`, nocturno y manual | validación (gitleaks) → PR lint → build + pruebas + JaCoCo + Sonar → CodeQL + SCA → `PR gate` | `workflow-library-pr` |
-| `dev.yml` | push a `main` | publica `X.Y.Z-dev.N` en GitHub Packages (environment `dev`) | `workflow-library-dev` |
 | `release.yml` | push a `release/X.Y.Z` | publica `X.Y.Z-rc.N` (environment `qa`) → tag `vX.Y.Z-rc.N` → **aprobación en `prod`** → publica `X.Y.Z` del mismo commit + tag `vX.Y.Z` + GitHub Release | `workflow-library-release` |
 
 - La versión sale del primer encabezado `## [X.Y.Z]` de `CHANGELOG.md`; el `pom.xml` queda en `0.0.0-SNAPSHOT`.
-- Las pruebas y Sonar corren solo en el PR. dev y release empaquetan con `-DskipTests` y publican.
+- Las pruebas y Sonar corren solo en el PR. release empaqueta con `-DskipTests` y publica.
+- Por ahora no hay `dev.yml`: un merge a `main` no publica nada. Para publicar versiones `X.Y.Z-dev.N` desde `main`, agrega un caller de `workflow-library-dev`; el orquestador sigue disponible.
+- Sin `dev.yml` tampoco corre el cherry-pick automático de `main` a `release/*`. Un fix para una release activa se lleva con platform-selfservice → `github-repo-cherry-pick`.
 - Las versiones son inmutables. Si una versión ya existe en GitHub Packages, el job no la vuelve a subir, así se puede re-ejecutar.
 
 ## Probarlo
@@ -22,11 +23,10 @@ Librería Java (Maven) de referencia para publicar paquetes en **GitHub Packages
    git init -b main && git add . && git commit -m "feat: librería inicial lib-commons"
    gh repo create cvch29/lib-commons-java --private --source . --push
    ```
-2. Environments `dev`, `qa` y `prod` (con revisores en `prod`). Se pueden crear con platform-selfservice o en Settings → Environments.
+2. Environments `qa` y `prod` (con revisores en `prod`). Se crean con platform-selfservice → `github-repo-environments` (`environments: qa,prod`) o en Settings → Environments.
 3. Secretos y variables de organización habilitados para el repo: `PLATFORM_APP_CLIENT_ID` (variable), `PLATFORM_APP_PRIVATE_KEY` y `SONAR_TOKEN`. Nexus es opcional.
-4. **dev:** cualquier push a `main` que toque `src/` o `pom.xml` publica `com.miorg:lib-commons:0.1.0-dev.<run>`.
-5. **release:** `git switch -c release/0.1.0 && git push -u origin release/0.1.0` publica `0.1.0-rc.1`. Tras aprobar `prod`, publica `0.1.0` y crea el GitHub Release.
-6. Los paquetes aparecen en la pestaña **Packages** del repositorio.
+4. **release:** `git switch -c release/0.1.0 && git push -u origin release/0.1.0` publica `0.1.0-rc.1`. Tras aprobar `prod`, publica `0.1.0` y crea el GitHub Release.
+5. Los paquetes aparecen en la pestaña **Packages** del repositorio.
 
 ## Consumirla
 
