@@ -1,0 +1,26 @@
+name: qa
+
+on:
+  push:
+    branches: ["release/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ github.repository }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Release
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+    uses: cvch29/platform-workflows/.github/workflows/workflow-library-qa.yml@main
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

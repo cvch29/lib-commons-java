@@ -1,10 +1,6 @@
 name: prod
-run-name: prod ${{ inputs.release-tag || github.ref_name }} # fleet-approve identifica la versión por este título
+run-name: prod ${{ inputs.release-tag || github.ref_name }}
 
-# lib-commons-java · library (GitHub Packages) · Trunk-Based Development · stack maven
-# PRODUCCIÓN (TBD, manual): versión certificada por QA (tag vX.Y.Z creado por el sign-off de release.yml).
-#   Actions -> prod -> Run workflow: "Use workflow from" = tag vX.Y.Z (release-tag vacío) o rama main + release-tag.
-#   Valida: tag y Release (pre-release) creados por la App -> aprobación prod -> prod (mismo artefacto del rc) -> Release publicado.
 on:
   workflow_dispatch:
     inputs:
@@ -29,8 +25,9 @@ jobs:
       packages: write
       actions: read
       pull-requests: read
+      id-token: write
+      attestations: write
     uses: cvch29/platform-workflows/.github/workflows/workflow-library-prod.yml@main
     with:
-      stack: maven
       release-tag: ${{ inputs.release-tag }}
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

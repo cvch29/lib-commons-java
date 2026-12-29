@@ -5,7 +5,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-/** Conversión de texto libre a slugs ASCII aptos para URLs e identificadores. */
 public final class Slugs {
 
     private static final Pattern DIACRITICS = Pattern.compile("\\p{M}+");
@@ -14,12 +13,6 @@ public final class Slugs {
     private Slugs() {
     }
 
-    /**
-     * Convierte {@code text} en un slug: minúsculas, sin tildes y con {@code -} entre palabras.
-     * Ejemplo: {@code "Cuenta Ahorro Ñandú 2026"} → {@code "cuenta-ahorro-nandu-2026"}.
-     *
-     * @throws NullPointerException si {@code text} es null
-     */
     public static String slugify(String text) {
         Objects.requireNonNull(text, "text");
         String ascii = DIACRITICS.matcher(Normalizer.normalize(text, Normalizer.Form.NFD)).replaceAll("");

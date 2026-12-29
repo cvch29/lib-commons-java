@@ -1,0 +1,26 @@
+name: dev
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Dev
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+      pull-requests: read
+      id-token: write
+      attestations: write
+    uses: cvch29/platform-workflows/.github/workflows/workflow-library-dev.yml@main
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

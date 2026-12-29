@@ -1,14 +1,11 @@
 name: pr
 
-# lib-commons-java · library (GitHub Packages) · Trunk-Based Development · stack maven
-# Verificación de código (tests, Sonar, CodeQL/SCA, gitleaks): en cada PR, cada noche sobre la rama por defecto
-# y a demanda (Actions -> pr -> Run workflow). Toda la lógica vive en platform-workflows/workflow-library-pr.yml.
 on:
   pull_request:
     branches: [main, "release/**"]
     types: [opened, synchronize, reopened, edited, ready_for_review]
   schedule:
-    - cron: "20 5 * * *" # nocturno 05:20 UTC, escalonado por repo
+    - cron: "20 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,5 +25,5 @@ jobs:
       actions: read
     uses: cvch29/platform-workflows/.github/workflows/workflow-library-pr.yml@main
     with:
-      stack: maven
+      build-task: "clean verify"
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)
