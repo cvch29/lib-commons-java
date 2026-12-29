@@ -1,4 +1,8 @@
-*                   @cvch29/team-commons
-
-/.github/           @cvch29/devsecops
-/renovate.json      @cvch29/devsecops
+# Generado por platform-selfservice (unidad canales-digitales · equipo squad-test). Cambios vía PR con aprobación de plataforma.
+*                   @cvch29/canales-digitales-dev-lt
+/.github/           @cvch29/devsecops-glb
+/renovate.json      @cvch29/devsecops-glb
+/.gitleaks.toml     @cvch29/devsecops-glb
+/.gitleaksignore    @cvch29/devsecops-glb
+/Dockerfile         @cvch29/devsecops-glb @cvch29/canales-digitales-dev-lt
+/helm/              @cvch29/devsecops-glb @cvch29/canales-digitales-dev-lt
