@@ -19,8 +19,9 @@ jobs:
       contents: read
       packages: write
       actions: read
-      pull-requests: read
+      pull-requests: write
       id-token: write
       attestations: write
+      security-events: write
     uses: cvch29/platform-workflows/.github/workflows/workflow-library-qa.yml@main
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

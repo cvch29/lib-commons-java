@@ -29,12 +29,7 @@ Librería Java (Maven) de referencia para publicar paquetes en **GitHub Packages
 
 ## Consumirla
 
-Los servicios no declaran repositorios en su `pom.xml`: `artifact-registry` configura Nexus como mirror (`mirrorOf *`) y quita del repo cualquier otro. Para que Nexus entregue lo publicado en GitHub Packages:
-
-| En Nexus | Valor |
-|---|---|
-| Repositorio `maven-github` (maven2 proxy, Release) | URL remota `https://maven.pkg.github.com/cvch29/lib-commons-java`; autenticación *Username*: usuario de GitHub + PAT (classic) con `read:packages` |
-| Grupo de `ARTIFACT_REPOSITORY` (ej. `maven-public`) | agregar `maven-github` como miembro |
+Los servicios no declaran repositorios en su `pom.xml`: `artifact-registry` configura Nexus como mirror de todo lo externo (`mirrorOf *,!github`) y agrega el repositorio `github` (`https://maven.pkg.github.com/cvch29/*`), de donde se descarga esta librería directamente, sin pasar por Nexus. Requisito: el secret de organización `GH_PACKAGES_TOKEN` (PAT classic con `read:packages`) habilitado para el repo consumidor.
 
 ```xml
 <!-- pom.xml del consumidor (ej. ms-products-tbd) -->
